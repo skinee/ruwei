@@ -1,0 +1,155 @@
+/* Ruwei instrument HUD. One visual language for navigation, research and dialogue. */
+:root{--hud-ink:#101e2a;--hud-paper:#f0f3eb;--hud-muted:#b5c8c9;--hud-line:#8ea8b054;--hud-solid:#14232f;--hud-glass:#10202eea;--hud-highlight:#c6e5da;--hud-shadow:0 8px 28px #07101655}
+#topbar{height:58px;min-height:58px;padding:0 24px;gap:18px;background:var(--hud-solid);border:0;box-shadow:none}
+#topbar .brand{font-size:20px;gap:8px;letter-spacing:.02em}
+#topbar .brand-mark{width:30px;height:30px;font-size:20px;background:transparent;box-shadow:none;border-color:var(--hud-highlight);color:var(--hud-highlight)}
+#topbar .brand small{display:none}
+#top-progress{flex:1;justify-content:center;gap:8px;color:var(--hud-paper);min-width:0}
+#top-progress .top-stage{font-size:14px;max-width:220px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#top-progress .progress-track{flex:0 1 90px;height:3px;background:#b5c8c952;max-width:90px}
+#top-progress .progress-track i{background:var(--hud-highlight)}
+#top-progress strong{font-size:14px;font-weight:600;white-space:nowrap}
+#top-actions{flex:none;gap:0;position:relative}
+#topbar .language,.journey-top .language,.comic-top .language,.cover-top .language{border:1px solid var(--hud-line);border-radius:30px;background:var(--hud-ink);padding:2px;gap:1px}
+.language button{border-radius:22px;min-height:32px;min-width:37px;padding:4px 8px;font-size:14px}
+#topbar .language button[aria-pressed=true],.journey-top .language button[aria-pressed=true],.comic-top .language button[aria-pressed=true],.cover-top .language button[aria-pressed=true]{background:var(--hud-highlight);color:var(--hud-ink)}
+.hud-menu{position:relative;border:0;padding:0;margin:0;min-width:0}
+.hud-menu>summary{display:flex;align-items:center;justify-content:center;gap:9px;min-height:39px;padding:6px 11px;list-style:none;font-size:14px;font-weight:600;border-radius:22px;background:var(--hud-ink);border:1px solid var(--hud-line);color:var(--hud-paper);cursor:pointer}
+.hud-menu>summary::-webkit-details-marker,#utility-dock summary::-webkit-details-marker,#map-hud summary::-webkit-details-marker{display:none}
+.hud-menu-icon{display:grid;gap:4px;width:17px}.hud-menu-icon i{height:2px;background:currentColor;border-radius:3px}.hud-menu-icon i:nth-child(2){width:12px}
+.hud-menu-panel{position:absolute;right:0;top:49px;z-index:20;width:min(245px,85vw);padding:14px;background:var(--hud-solid);border:1px solid var(--hud-line);border-radius:14px;box-shadow:var(--hud-shadow)}
+.hud-menu-panel h2{font-size:16px;margin:0 0 6px}.hud-menu-panel .time{display:block!important;font-size:14px;white-space:normal;margin:0 0 8px;color:var(--hud-muted)}
+.hud-menu-panel button{display:block;width:100%;max-width:none;min-height:40px;text-align:left;background:transparent;border:0;border-radius:6px;font-size:14px;font-weight:500;padding:9px 10px;color:var(--hud-paper)}
+.hud-menu-panel button:not(:disabled):hover,.hud-menu-panel button:focus-visible{background:#29424f}.hud-menu-panel .hud-danger{color:#f6b3a9;border-top:1px solid var(--hud-line);border-radius:0}
+body:has(#app.game-3d){overflow:hidden}
+body:has(#app.game-3d) #topbar{position:fixed;z-index:9;inset:0 0 auto;height:65px;min-height:65px;background:linear-gradient(180deg,#101e2af7 0%,#101e2abb 65%,transparent 100%);pointer-events:none;align-items:flex-start;padding-top:12px}
+body:has(#app.game-3d) #topbar>*{pointer-events:auto}
+body:has(#app.game-3d) #top-progress{padding-top:9px}
+#app.game-3d{height:100dvh;min-height:0}
+.game-3d .workspace::after{box-shadow:inset 0 0 125px 2px #0c1b28;opacity:.35}
+.game-3d #mission-hud{background:linear-gradient(90deg,#101e2af2,#101e2ad9 84%,#101e2a00);border:0;box-shadow:none;border-radius:9px 0 0 9px;left:24px;top:76px;width:282px;max-width:min(282px,calc(100vw - 140px));padding:12px 19px 13px 14px;border-left:2px solid var(--hud-highlight)}
+.game-3d .mission-caption{font-size:14px;color:#d2e2db;gap:7px;margin:0 0 3px;font-weight:550}
+.game-3d .mission-gem{font-size:11px;color:var(--hud-highlight)}
+.game-3d #mission-hud h2{font-size:22px;line-height:1.22;font-weight:700;color:var(--hud-paper);margin-bottom:6px;letter-spacing:.01em}
+.game-3d #mission-hud p{font-size:14px;line-height:1.5;color:#e5efea;max-width:244px}
+.game-3d .mission-actions{margin-top:9px;gap:6px;flex-wrap:wrap}
+.game-3d .mission-actions button{flex:none;min-height:34px;white-space:normal;padding:5px 12px;border:1px solid var(--hud-line);border-radius:20px;font-size:14px}
+.game-3d .mission-actions .hud-go{background:var(--hud-highlight);color:var(--hud-ink);font-weight:750;border-color:var(--hud-highlight)}
+.game-3d .mission-actions .hud-next{color:var(--hud-paper);background:#101e2ad9}
+.game-3d #map-hud{top:76px;right:24px;width:auto;background:transparent;border:0;box-shadow:none;padding:0}
+.game-3d #map-hud:has(details[open]){width:min(242px,85vw)}
+.game-3d #map-hud summary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--hud-glass);border:1px solid var(--hud-line);color:var(--hud-paper);padding:9px 15px;border-radius:24px;min-height:40px;list-style:none;white-space:nowrap}
+.game-3d #map-hud summary::before{content:"";width:19px;height:19px;border:1px solid var(--hud-highlight);border-radius:50%;background:conic-gradient(from 30deg,var(--hud-highlight) 0 22deg,transparent 22deg 180deg,var(--hud-highlight) 180deg 202deg,transparent 202deg);transform:rotate(-18deg)}
+.game-3d #map-hud details[open]{background:var(--hud-solid);padding:9px;border:1px solid var(--hud-line);border-radius:14px;box-shadow:var(--hud-shadow)}
+.game-3d #map-hud details[open] summary{border:0;background:none;justify-content:flex-start;padding:4px 6px}
+.game-3d .mini-map{height:185px;border-radius:9px;margin:8px 3px;background:radial-gradient(circle at 50% 50%,#35515e,#152732);border-color:var(--hud-line)}
+.game-3d .map-dot{height:28px;width:28px;min-height:28px;background:#152733;border-color:#829fa8}
+.game-3d .map-dot.target{background:var(--hud-highlight);color:var(--hud-ink);border-color:var(--hud-highlight);box-shadow:none}
+#utility-dock{display:contents}
+.game-3d #utility-dock{position:absolute;left:24px;bottom:23px;display:flex;align-items:center;gap:5px;z-index:5;background:var(--hud-glass);padding:4px;border:1px solid var(--hud-line);border-radius:26px;box-shadow:var(--hud-shadow)}
+.game-3d #utility-dock>#object-controls,.game-3d #utility-dock>#npc,.game-3d #utility-dock>#control-guide{position:relative;inset:auto;transform:none;width:auto;max-width:none;padding:0;border:0;box-shadow:none;min-height:0;display:block;background:none}
+.game-3d #utility-dock details{border:0;padding:0;margin:0;position:static}
+.game-3d #utility-dock summary{list-style:none;display:flex;align-items:center;gap:6px;padding:7px 12px;min-height:36px;border-radius:19px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--hud-paper)}
+.game-3d #utility-dock summary::before{content:"";width:12px;height:12px;display:inline-block;flex:none;border:1.5px solid var(--hud-highlight);border-radius:3px}
+.game-3d #utility-dock #npc summary::before{border-radius:50%;background:radial-gradient(circle,var(--hud-highlight) 0 2px,transparent 3px)}
+.game-3d #utility-dock #control-guide summary::before{width:14px;height:9px;border-radius:2px;box-shadow:inset 0 -3px 0 #c6e5da54}
+.game-3d #utility-dock details[open]>summary,.game-3d #utility-dock summary:hover{background:#38515b;color:var(--hud-paper)}
+.game-3d #utility-dock .hud-popover{display:block;position:absolute;bottom:51px;left:0;width:min(310px,88vw);padding:15px;border:1px solid var(--hud-line);background:var(--hud-solid);border-radius:12px;box-shadow:var(--hud-shadow)}
+.game-3d #utility-dock details:not([open]) .hud-popover{display:none}
+.game-3d #utility-dock .object-list{margin:0;gap:7px}
+.game-3d #utility-dock .object-button{min-width:63px;min-height:38px}
+.game-3d #utility-dock .hud-popover button{font-size:14px;min-height:38px}
+.game-3d #utility-dock .hud-popover p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--hud-paper)}
+.game-3d #utility-dock #control-guide .hud-popover button{display:block;width:100%;margin-top:5px;text-align:left}
+.game-3d.task-open #utility-dock{display:none}
+.game-3d #interaction-hud{left:50%;bottom:23px;max-width:min(500px,90vw);transform:translateX(-50%)}
+.game-3d button.interaction-pill{display:flex;min-height:43px;white-space:normal;text-align:left;gap:9px;padding:6px 14px 6px 7px;background:var(--hud-glass);border:1px solid var(--hud-line);border-radius:25px;color:var(--hud-paper);box-shadow:var(--hud-shadow);font-size:14px}
+.game-3d button.interaction-pill kbd{display:inline-grid;background:var(--hud-highlight);color:var(--hud-ink);border-radius:50%;min-width:28px;height:28px;font-size:14px}
+.game-3d .scene-label.map-station:not(.active-station),.game-3d .scene-label.npc-marker,.game-3d .scene-label.object-label,.game-3d .scene-label.bonus-marker,.game-3d .scene-label.atlas-marker{background:#101e2adc;color:var(--hud-paper);border:0;border-radius:16px;padding:4px 9px;box-shadow:none;text-shadow:none;min-height:26px;font-size:14px;font-weight:600}
+.game-3d .scene-label.active-station{color:var(--hud-ink);background:var(--hud-highlight);border:0;border-radius:16px;box-shadow:0 3px 12px #0c1b2870;padding:5px 12px}
+.game-3d #scene-overlay .scene-tool{background:var(--hud-glass);border:1px solid var(--hud-line);border-radius:19px;font-weight:600;min-height:34px;box-shadow:none}
+.game-3d #scene-overlay .scene-tool:hover{background:var(--hud-highlight);color:var(--hud-ink)}
+.game-3d #scene-overlay .scene-tool[aria-pressed="true"]{background:#184d43;color:#e5fff3;border-color:#83cfbb}
+.game-3d #scene-overlay .scene-tool:disabled{opacity:.5;pointer-events:none}
+.game-3d #scene-overlay .lab-sign{max-width:250px;white-space:normal;text-align:center;padding:5px 9px;border:1px solid #7f9b94;border-radius:6px;background:#16313a;color:#f0f7db;font-size:13px;text-shadow:none;pointer-events:none}
+.game-3d #mission-hud .atlas-progress{margin-top:8px;padding:5px 8px;color:#cbf8e7;border-color:#426a67;text-align:left;font-size:12px}
+#scene-shot{position:absolute;z-index:4;left:50%;top:24px;transform:translateX(-50%);max-width:65%;pointer-events:none;padding:7px 12px;border-left:2px solid #a9e8cf;background:#081b27df;color:#eaf9f1;font-weight:650;font-size:14px}
+.game-2d #scene-shot{display:none}
+#modal .atlas-delivery{width:min(530px,100%);padding:13px 20px 17px;box-shadow:0 10px 30px #07121d95}
+#modal .atlas-delivery h1{font-size:clamp(20px,3vw,28px);margin-bottom:2px}
+#modal .atlas-delivery p{margin:4px 0 10px}
+.game-3d #task{top:74px;bottom:20px;right:24px;width:min(365px,35vw);max-width:95vw;max-height:none;overflow:auto;background:var(--hud-glass);border:1px solid var(--hud-line);border-radius:14px;box-shadow:var(--hud-shadow);padding:15px 17px;scrollbar-width:thin}
+.game-3d #task .task-window-head{margin:0 0 4px;min-height:32px;align-items:center}
+.game-3d #task .task-kicker{font-size:14px;letter-spacing:0;opacity:.9;color:var(--hud-muted)}
+.game-3d #task .close-task{border:none;background:none;color:var(--hud-highlight);padding:4px 0 4px 8px;font-size:14px}
+.game-3d #task .close-task::before{content:"←";margin-right:7px}
+.game-3d #task h1{font-size:24px;font-weight:700;letter-spacing:0;color:var(--hud-paper);line-height:1.22}
+.game-3d #task .task-intro{margin:6px 0 10px;line-height:1.4;color:var(--hud-muted)}
+.game-3d #task .task-help{padding:4px 0 7px;margin:0 0 7px;border:0;border-bottom:1px solid var(--hud-line);border-radius:0}
+.game-3d #task .task-help>summary{font-size:14px;color:var(--hud-highlight);padding:1px 0 4px}
+.game-3d #task .task-help .mission-dialogue{margin:6px 0;padding:6px 0;border:0}
+.game-3d #task .task-help .world-instruction{padding:8px;background:#253d47;border:0}
+.game-3d #task .status-line{margin:5px 0}
+.game-3d #task .selection{padding:7px 0;margin:8px 0;border:0;border-bottom:1px solid var(--hud-line);border-radius:0;background:none}
+.game-3d #task .selection strong{color:var(--hud-highlight);font-size:20px}
+.game-3d #task .observation{background:none;margin:8px 0 10px;padding:0;border-radius:0}
+.game-3d #task .observation h3{font-size:15px;margin:5px 0}
+.game-3d #task .observation p{font-size:14px;margin:0 0 7px}
+.game-3d #task .observe-option{min-height:38px;border:1px solid var(--hud-line);border-radius:8px;background:#182c38;font-size:14px;padding:5px 7px}
+.game-3d #task .label-options{gap:5px;margin:5px 0}
+.game-3d #task .label-option{min-height:42px;padding:5px 10px;border-radius:8px;background:#1c313d;border-color:var(--hud-line)}
+.game-3d #task .label-option[aria-pressed=true],.game-3d #task .observe-option[aria-pressed=true]{border-color:var(--hud-highlight);background:#314b55}
+.game-3d #task .task-footer{margin-top:12px}.game-3d #task .save-note{padding-top:7px;margin-bottom:0;font-size:14px}
+.game-3d #task button.primary{background:var(--hud-highlight);color:var(--hud-ink);border-color:var(--hud-highlight);border-radius:8px}
+#modal.in-world-dialog:has(.npc-dialog){place-items:end center;padding:0 20px 18px;background:linear-gradient(180deg,transparent 10%,#101e2a00 42%,#101e2aa9 75%,#101e2ae8);backdrop-filter:none}
+#modal.in-world-dialog .npc-dialog{position:relative;display:grid;grid-template-columns:minmax(125px,155px) minmax(0,1fr);gap:0 20px;width:min(850px,96vw);max-width:850px;max-height:calc(100dvh - 70px);overflow:auto;padding:17px 22px 16px;border:1px solid var(--hud-line);border-radius:12px;background:var(--hud-glass);box-shadow:var(--hud-shadow)}
+#modal.in-world-dialog .npc-dialog .journey-top{grid-column:1/-1;margin:0 0 4px}
+#modal.in-world-dialog .npc-dialog-head{grid-column:1;display:block;align-self:start;margin:0;padding:5px 9px 0 0;border-right:1px solid var(--hud-line);min-height:58px}
+#modal.in-world-dialog .npc-dialog-head .cast-portrait{display:none}
+#modal.in-world-dialog .npc-dialog-head h1{font-size:19px;color:var(--hud-paper);margin:0 0 4px}
+#modal.in-world-dialog .npc-dialog-head p{font-size:14px;color:var(--hud-muted);margin:0}
+#modal.in-world-dialog .npc-dialog-head small{font-size:14px;color:var(--hud-muted);line-height:1.3}
+#modal.in-world-dialog .npc-speech{grid-column:2;font-size:16px;line-height:1.6;padding:2px 0;margin:0 0 7px;background:none;border:0;color:var(--hud-paper)}
+#modal.in-world-dialog .npc-choices{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}
+#modal.in-world-dialog .npc-choices button{font-size:14px;min-height:36px;flex:1 1 auto;padding:7px 12px;border:1px solid var(--hud-line);background:#1c313d;border-radius:18px;text-align:left}
+#modal.in-world-dialog .npc-choices button.primary{background:var(--hud-highlight);color:var(--hud-ink);text-align:center}
+#modal.in-world-dialog .npc-choices button[aria-pressed=true]{background:#235353;border-color:var(--hud-highlight)}
+#modal.in-world-dialog .npc-dialog>.note,#modal.in-world-dialog .npc-dialog>.brief-boundary{grid-column:2;font-size:14px;color:var(--hud-muted);margin:5px 0 0;padding:0;border:0;background:none}
+#modal.in-world-dialog .npc-dialog .modal-actions{grid-column:2;margin:6px 0 0;justify-content:flex-end}
+#modal.in-world-dialog .npc-dialog .modal-actions button{font-size:14px;min-height:34px;padding:5px 15px;border-radius:19px}
+#modal.in-world-dialog .chapter-card{background:var(--hud-glass);border-color:var(--hud-line)}
+.comic-panel,.game-cover,.intro-card{border-color:var(--hud-line);box-shadow:var(--hud-shadow)}
+.comic-panel{background:var(--hud-solid)}
+button.primary{background:var(--hud-highlight);color:var(--hud-ink);border-color:var(--hud-highlight)}
+button.primary:hover:not(:disabled){background:#e7f2e9}
+body:has(.game-2d) #topbar{height:58px;min-height:58px}
+body:has(.game-2d) #app{height:calc(100dvh - 58px)}
+@media(max-width:850px){
+ #topbar,body:has(.game-3d) #topbar{padding-left:12px;padding-right:12px;gap:7px;flex-wrap:nowrap}
+ #topbar .brand{font-size:18px}.hud-menu>summary{padding:6px 9px}
+ #top-progress .top-stage{display:none}
+ .game-3d #mission-hud{left:12px;top:68px;width:245px;max-width:calc(100vw - 115px)}
+ .game-3d #map-hud{right:12px;top:68px}
+ .game-3d #utility-dock{left:12px;bottom:14px}
+ .game-3d #utility-dock summary{padding:6px 8px}
+ .game-3d #interaction-hud{bottom:72px;max-width:90vw}
+ .game-3d #task{right:12px;top:66px;bottom:14px;width:min(370px,95vw)}
+ #modal.in-world-dialog .npc-dialog{padding:12px 15px;grid-template-columns:1fr;gap:4px}
+ #modal.in-world-dialog .npc-dialog-head,#modal.in-world-dialog .npc-speech,#modal.in-world-dialog .npc-choices,#modal.in-world-dialog .npc-dialog>.note,#modal.in-world-dialog .npc-dialog>.brief-boundary,#modal.in-world-dialog .npc-dialog .modal-actions{grid-column:1}
+ #modal.in-world-dialog .npc-dialog-head{display:flex;min-height:0;border:0;gap:5px}
+ #modal.in-world-dialog .npc-dialog-head p{display:none}
+ body:has(.game-2d) #app{height:auto}
+}
+@media(max-width:430px){#topbar .brand-mark{display:none}#top-progress .progress-track{display:none}.game-3d #mission-hud h2{font-size:19px}.game-3d #mission-hud{width:205px}.game-3d #map-hud summary{padding:8px}.game-3d #utility-dock summary{padding:6px 7px}.game-3d #task{left:9px;right:9px;width:auto;max-width:none}}
+@media(prefers-reduced-motion:reduce){.hud-menu-panel,.hud-popover{transition:none}}
+
+/* Tighter field-note row keeps primary S1 controls within a 720px desktop viewport. */
+.game-3d #map-hud details:not([open]){background:none;border:0;padding:0;margin:0}
+.game-3d #task .specimen-status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 5px;color:var(--hud-muted);font-size:14px}
+.game-3d #task .specimen-status strong{color:var(--hud-highlight);font-size:19px;margin-left:4px}
+.game-3d #task .specimen-status b{color:var(--hud-highlight);margin-left:3px}
+.game-3d #task .observation{margin:10px 0 6px}
+.game-3d #task>h3{margin:10px 0 5px}
+.game-3d #task .label-options .label-option{min-height:39px}
+.game-3d #task .task-footer{margin-top:9px}
+.game-3d #task .task-footer .primary{min-height:40px}

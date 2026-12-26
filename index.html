@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>入微 | Ruwei</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/game.css">
+  <link rel="stylesheet" href="./src/experience.css">
+  <link rel="stylesheet" href="./src/refined.css">
+  <link rel="stylesheet" href="./src/journey.css">
+  <link rel="stylesheet" href="./src/p0.css">
+  <link rel="stylesheet" href="./src/p1.css">
+  <link rel="stylesheet" href="./src/opening.css">
+  <link rel="stylesheet" href="./src/hud.css">
+  <link rel="stylesheet" href="./src/inquiry.css">
+  <link rel="stylesheet" href="./src/section.css">
+  <link rel="stylesheet" href="./src/ending.css">
+  <link rel="stylesheet" href="./src/incident.css">
+</head>
+<body>
+  <header id="topbar">
+    <a class="brand" href="#" aria-label="入微 / Ruwei"><span class="brand-mark">◎</span><span>入微 <small>RUWEI</small></span></a>
+    <div id="top-progress"></div>
+    <div id="top-actions"></div>
+    <div class="language" id="language" role="group" aria-label="语言 / Language"><button data-lang="zh">中</button><button data-lang="en">EN</button></div>
+  </header>
+  <main id="app">
+    <aside id="steps"></aside>
+    <section class="workspace">
+      <div id="scene-header"></div>
+      <div id="scene-shell">
+        <div id="scene"></div>
+        <div id="fallback" hidden></div>
+        <div id="scene-overlay"></div>
+        <div id="scene-shot" hidden aria-hidden="true"></div>
+      </div>
+      <div id="mission-hud"></div>
+      <div id="map-hud"></div>
+      <div id="interaction-hud" aria-live="polite"></div>
+      <div id="utility-dock">
+        <div id="object-controls"></div>
+        <section id="npc" aria-live="polite"></section>
+        <div class="control-guide" id="control-guide"></div>
+      </div>
+    </section>
+    <aside id="task" tabindex="-1"></aside>
+  </main>
+  <div id="modal" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

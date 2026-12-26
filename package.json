@@ -1,0 +1,12 @@
+{
+  "name": "ruwei",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test": "node scripts/test.mjs",
+    "test:guide": "node scripts/test-guide.mjs && node scripts/test-guide.mjs --delayed && node scripts/test-guide.mjs --unavailable && node scripts/test-guide.mjs --fault",
+    "test:incident": "node scripts/test-incident-ui.mjs && node scripts/test-incident-ui.mjs --fault && node scripts/test-incident-ui.mjs --workbench-fault && node scripts/test-incident-ui.mjs --legacy && node scripts/test-incident-ui.mjs --scan && node scripts/test-incident-ui.mjs --scan --auto && node scripts/test-incident-ui.mjs --resume=diagnose && node scripts/test-incident-ui.mjs --resume=restore && node scripts/test-incident-ui.mjs --resume=complete && node scripts/test-incident-ui.mjs --roundtrip && node scripts/test-incident-ui.mjs --audit-start"
+  }
+}

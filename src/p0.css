@@ -1,0 +1,18 @@
+﻿/* Cinematic field tools. The lab sheet remains an accessible alternative, not the only controller. */
+.game-3d #scene-shell{background:#182f40}
+.game-3d #scene canvas{touch-action:none;cursor:crosshair}
+.game-3d #scene-overlay .scene-tool{pointer-events:auto;min-height:35px;min-width:60px;padding:6px 10px;max-width:140px;white-space:normal;line-height:1.25;border-radius:7px;background:var(--panel);border:1px solid var(--label);color:var(--text);font-size:14px;font-weight:700;text-align:center;text-shadow:none;box-shadow:0 3px 10px #0008;z-index:3}
+.game-3d #scene-overlay .scene-tool.result-caption{pointer-events:none;border-color:var(--border);color:var(--label);font-weight:500;min-height:0;max-width:190px}
+.game-3d #scene-overlay .scene-tool:hover{background:var(--label);color:var(--background)}
+.game-3d #scene-overlay .scene-tool:focus-visible{outline:3px solid var(--warning);outline-offset:2px}
+.world-instruction{border-left:2px solid var(--label);background:var(--surface);border-radius:5px;padding:9px 11px;line-height:1.5;font-size:14px;margin:10px 0}
+.game-3d #task{width:min(360px,31vw);background:#111c2bf5;border-color:#49656f;padding:16px}
+.game-3d #task .mission-dialogue{padding:6px 0 10px}
+.game-3d #task .mission-dialogue .mascot{display:none}
+#modal.in-world-dialog{place-items:end end;background:linear-gradient(90deg,transparent 20%,#08121a55 64%,#08121aa8);backdrop-filter:none;padding:24px}
+#modal.in-world-dialog .npc-dialog{width:min(440px,95vw);max-height:calc(100dvh - 110px);padding:20px;box-shadow:0 15px 40px #0009}
+#modal.in-world-dialog .npc-portrait{width:68px;height:80px}
+#modal.in-world-dialog .npc-portrait>div{transform:scale(.77) translateY(-8px)}
+#modal.in-world-dialog .npc-portrait span{width:32px;height:18px;bottom:7px}
+#modal.in-world-dialog .npc-dialog-head h1{font-size:24px}
+@media(max-width:850px){.game-3d #task{width:min(360px,95vw)}#modal.in-world-dialog{padding:10px}}

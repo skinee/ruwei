@@ -1,0 +1,30 @@
+/* Inquiry-only panels: retain the quiet exploration HUD. */
+@media(min-width:851px){.game-3d #task.inquiry-task{width:min(434px,37vw)}}
+#task.inquiry-task .audit-specimen{display:grid;grid-template-columns:20px 88px minmax(0,1fr);gap:8px;align-items:center;min-height:76px;padding:7px 9px}
+.audit-preview{width:88px;height:56px;background:#101e28;border-radius:6px;object-fit:contain}
+.audit-copy{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
+.audit-copy .audit-line{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.audit-copy small{font-size:14px;color:var(--text);line-height:1.35}
+.inquiry-count{font-size:14px;color:var(--label);margin:8px 0}
+.inquiry-tip{font-size:14px;line-height:1.55;padding:9px 11px;background:#203541;color:#e1efed;border-left:2px solid #9fe8e0;border-radius:5px;margin:9px 0}
+#validation-guide{scroll-margin-top:10px;margin-top:20px}
+.inquiry-step{padding:12px 0;border-top:1px solid var(--border);margin-top:12px}
+.inquiry-step h3{font-size:17px;margin:0 0 7px;color:var(--text)}
+.inquiry-step p{font-size:14px;line-height:1.5;margin:7px 0 10px}
+.inquiry-features{display:grid;gap:5px;margin:9px 0}
+#task .inquiry-feature{display:grid;grid-template-columns:20px 23px minmax(0,1fr);gap:7px;align-items:center;padding:8px 9px;background:#1c303c;border:1px solid #38515c;border-radius:8px;font-size:14px;cursor:pointer}
+.inquiry-feature:has(input:checked){border-color:#9fe8e0!important;background:#29434b!important}
+.inquiry-feature small{display:block;font-size:14px;line-height:1.4;color:#c4d5da;margin-top:3px}
+.feature-icon{color:var(--label);font-size:20px;text-align:center}
+.inquiry-step .range-labels{line-height:1.45;font-size:14px;align-items:flex-start}
+.inquiry-step .range-labels span:last-child{text-align:right}
+.inquiry-step .primary{width:100%}
+.result-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.result-counts>div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 3px;border:1px solid #45606a;border-radius:8px;background:#152832;text-align:center;min-height:85px}
+.result-counts>div>span{font-weight:bold;font-size:18px}.result-counts b{font-size:27px;line-height:1.2}.result-counts small{font-size:14px;color:var(--text)}
+.result-counts .good{color:#78e3a8}.result-counts .bad{color:#ff9c94}.result-counts .warn{color:#f5ca72}
+.result-details,.audit-review,.ticket-atlas{margin:10px 0;border:1px solid var(--border);border-radius:8px;padding:9px}
+.result-details summary,.audit-review summary,.ticket-atlas summary{cursor:pointer;font-size:14px;color:var(--label);line-height:1.5}
+.result-details .metric small{font-size:14px}
+.ticket-flow{margin:14px 0;padding-left:30px;color:var(--text);font-size:14px;line-height:1.65}
+.ticket-flow li{padding:4px 6px;border-left:1px solid var(--border)}

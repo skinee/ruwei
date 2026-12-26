@@ -1,0 +1,34 @@
+﻿/* Dialogue and exploration journal. No additional permanent panels. */
+.journey-button{white-space:nowrap;max-width:180px;font-size:14px}
+.map-journey{width:100%;font-size:14px;margin-top:7px}
+.map-dot.npc-dot{background:#273951;border-color:var(--gold);color:var(--gold);font-size:17px}
+.game-3d .scene-label.npc-marker{background:#162738e8;border-color:var(--gold);color:var(--text);border-radius:7px;font-size:14px;min-height:28px;box-shadow:0 4px 16px #0007}
+.journey-panel,.npc-dialog{width:min(650px,95vw);max-width:650px;max-height:calc(100dvh - 35px);overflow:auto;background:linear-gradient(150deg,#17263a,var(--panel));border:1px solid var(--border);border-radius:16px}
+.journey-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.journey-stats{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;color:var(--label)}
+.journey-stats span{padding:5px 9px;border:1px solid var(--border);border-radius:6px;font-size:14px}
+.journey-districts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+.journey-district{display:flex;align-items:center;gap:10px;text-align:left;padding:11px;min-height:80px;background:var(--surface);border:1px solid var(--border)}
+.journey-district>span:nth-child(2){flex:1;min-width:0}
+.journey-district strong,.journey-district small{display:block;line-height:1.45}
+.district-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#293b50;border:1px solid var(--label);font-size:22px;color:var(--label)}
+.district-icon.west,.npc-portrait.west{--npc-accent:var(--amethyst);border-color:var(--amethyst);color:var(--amethyst)}
+.district-icon.east,.npc-portrait.east{--npc-accent:var(--gold);border-color:var(--gold);color:var(--gold)}
+.district-icon.north,.npc-portrait.north{--npc-accent:var(--neuron);border-color:var(--neuron);color:#a3bcff}
+.journey-notes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.journey-note{border:1px solid var(--border);background:var(--background);border-radius:8px;padding:9px;color:var(--muted)}
+.journey-note.collected{border-color:var(--label);color:var(--text)}
+.journey-note p{font-size:14px;margin-top:5px}
+.npc-dialog-head{display:flex;gap:18px;align-items:center;margin:0 0 18px}
+.npc-dialog-head h1{font-size:30px;margin:4px 0;color:var(--text)}
+.npc-dialog-head p{color:var(--muted)}.npc-region{font-size:14px;color:var(--label)!important}
+.npc-portrait{--npc-accent:var(--label);width:100px;height:112px;position:relative;flex:none;display:grid;place-items:center;background:radial-gradient(ellipse,#3d5068,#1b293d 65%);border:1px solid var(--npc-accent);border-radius:16px}
+.npc-portrait>div{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:70px;height:58px;border:8px solid #d5ded4;border-radius:48% 48% 42% 42%;background:#142537;transform:translateY(-7px)}
+.npc-portrait i{width:10px;height:14px;background:var(--npc-accent);border-radius:5px;box-shadow:0 0 9px var(--npc-accent)}
+.npc-portrait span{position:absolute;width:43px;height:27px;bottom:10px;border:2px solid #d5ded4;background:var(--npc-accent);border-radius:11px}
+.npc-speech{background:var(--surface);border-left:3px solid var(--label);padding:16px 17px;border-radius:8px;font-size:16px;line-height:1.7;margin-bottom:14px}
+.npc-choices{display:grid;gap:8px;margin:14px 0}
+.npc-choices button{text-align:left;padding:12px 14px;background:var(--background);border:1px solid var(--border);color:var(--text);font-size:15px}
+.npc-choices button:hover{border-color:var(--label);background:var(--surface)}
+@media(max-width:650px){.journey-districts,.journey-notes{grid-template-columns:1fr}.journey-button{font-size:13px;max-width:none}.npc-portrait{width:80px;height:95px}.npc-dialog-head h1{font-size:24px}}
+.field-conversation .npc-speech p{margin:6px 0 9px}

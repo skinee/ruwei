@@ -1,0 +1,48 @@
+@media(min-width:851px){.game-3d #task.section-task{width:min(450px,38vw)}}
+.section-progress{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 12px}
+.section-progress span{padding:8px 2px;border:1px solid var(--border);border-radius:5px;text-align:center;font-size:14px;color:var(--muted);background:var(--panel)}
+.section-progress .current{border-color:var(--label);color:var(--label)}
+.section-progress .aligned{color:var(--correct)}.section-progress .missing,.section-progress .misaligned{color:var(--warning)}
+.section-lab{margin:12px 0}.section-lab h3{font-size:17px;margin:10px 0 8px}
+.section-lab canvas{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:5px;background:var(--background)}
+.section-lab small,.section-specimens small{display:block;color:var(--muted);font-size:14px;margin:4px 0;line-height:1.35}
+.section-grid.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.section-lab .section-option{padding:6px;border:1px solid var(--border);background:var(--surface);border-radius:7px;min-width:0;font-size:14px}
+.section-lab .section-option[aria-pressed=true]{border-color:var(--label);background:#24464d}
+.section-option strong{display:block;margin-top:5px}
+.section-question{font-weight:600;margin:10px 0 7px}
+.section-reference{max-width:100%;margin:6px 0}
+.section-reference canvas{max-height:132px;object-fit:contain}
+.section-caption{font-size:14px;color:var(--muted);line-height:1.45;margin:7px 0}
+.section-whole{padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:14px}
+.section-whole summary{color:var(--label);cursor:pointer}
+.section-specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:5px 0;text-align:center}
+.section-specimens canvas{width:100%;height:auto}
+.section-missing{display:grid;place-items:center;min-height:72px;text-align:center;padding:6px;border:1px dashed var(--warning);border-radius:6px;color:var(--warning);font-size:14px;background:var(--panel)}
+.section-lab .primary{width:100%;margin:7px 0}
+.section-legend{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:14px;color:var(--text);margin:9px 0}
+.section-legend span{display:flex;align-items:center;gap:5px}
+.section-swatch{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--text)}
+.section-swatch.capillary{background:var(--coral)}.section-swatch.astrocyte{background:var(--amethyst)}.section-swatch.neuron{background:#79a5e8}
+.middle-slices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.middle-slice{display:grid;grid-template-rows:auto 1fr;gap:5px;min-width:0;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--text)}
+.middle-slice-title{font-size:.875rem;text-align:center}
+.middle-slice canvas,.middle-slice-blank{display:block;width:100%;height:auto;aspect-ratio:33/14;object-fit:contain;border-radius:4px;background:var(--background)}
+.middle-slice canvas[data-section-trace="lumen"]{aspect-ratio:22/13}
+.middle-slice-blank{display:grid;place-items:center;border:1px dashed var(--warning);color:var(--warning);font-weight:700}
+button.middle-slice[aria-pressed="true"]{border-color:var(--label);box-shadow:inset 0 0 0 1px var(--label)}
+.lesson-coach{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.lesson-coach .cast-portrait{width:38px;height:38px;min-width:0;flex:0 0 38px}
+.lesson-coach p{margin:0}
+.review-picture{display:block;width:100%;height:auto;background:var(--background);border:1px solid var(--border);border-radius:8px}
+.human-review-sample{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:10px}
+.human-review-sample p{margin:4px 0}
+.lesson .tile-grid.review-decisions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.followup-lab{width:min(100%,520px)}
+.followup-picture{margin:10px 0}
+.followup-lab .tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.followup-lab .followup-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.followup-lab button{min-height:42px;white-space:normal}
+.followup-lab button[aria-pressed="true"]{border-color:var(--label);background:#235353}
+.ending-actions-right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.ending-actions-right button{white-space:normal}
